@@ -54,14 +54,14 @@ read -p "Option: " CHOICE
 case $CHOICE in
   1)
     read -p "Enter a Unique Name for this Tunnel (e.g., server1): " INSTANCE_NAME
-    read -p "Windows IP: " REMOTE_HOST
+    read -p "Home Server IP: " REMOTE_HOST
     read -p "Windows SSH Port (22): " REMOTE_SSH_PORT
     REMOTE_SSH_PORT=${REMOTE_SSH_PORT:-22}
-    read -p "Windows Username: " REMOTE_USER
-    read -s -p "Windows Password: " REMOTE_PASS
+    read -p "Home Server Username: " REMOTE_USER
+    read -s -p "Home Server Password: " REMOTE_PASS
     echo ""
-    read -p "Remote Port to open on Windows: " REMOTE_PORT
-    read -p "Local Port on Ubuntu (X-UI): " LOCAL_PORT
+    read -p "Remote Port to open on Home Server: " REMOTE_PORT
+    read -p "Local Port on Ubuntu : " LOCAL_PORT
 
     # Save to config file
     cat <<EOF > "$CONFIG_DIR/$INSTANCE_NAME.conf"
