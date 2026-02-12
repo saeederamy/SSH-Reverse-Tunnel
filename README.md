@@ -38,7 +38,6 @@
 > 
 ```
 powershell -ExecutionPolicy Bypass -Command "iex (irm 'https://raw.githubusercontent.com/saeederamy/SSH-Reverse-Tunnel/main/install-windows-ssh.ps1')"
-
 ```
 برای اجرا در گوشی اندروید دستوری زیر را در نرم افزار Termux اجرا کنید
 ```bash
