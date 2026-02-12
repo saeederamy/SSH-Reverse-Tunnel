@@ -20,4 +20,7 @@ bash <(curl -Ls https://raw.githubusercontent.com/saeederamy/SSH-Reverse-Tunnel/
 
 ```bash
 bash <(curl -Ls https://raw.githubusercontent.com/saeederamy/SSH-Reverse-Tunnel/refs/heads/main/Installv2.sh)
-
+```
+اجرا در Termux
+```bash
+bash <(curl -ls https://raw.githubusercontent.com/saeederamy/SSH-Reverse-Tunnel/refs/heads/main/Install_termux.sh)
