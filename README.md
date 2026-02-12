@@ -19,5 +19,5 @@ bash <(curl -Ls https://raw.githubusercontent.com/saeederamy/SSH-Reverse-Tunnel/
 نسخه دوم برای مالتی سرور
 
 ```bash
-bash <(curl -Ls https://github.com/saeederamy/SSH-Reverse-Tunnel/blob/main/Installv2.sh)
+bash <(curl -Ls https://raw.githubusercontent.com/saeederamy/SSH-Reverse-Tunnel/refs/heads/main/Installv2.sh)
 
