@@ -1,33 +1,57 @@
-# 🛡️ SSH Reverse Tunnel 
+# 🛡️ SSH Reverse Tunnel Pro  For Home Server 
 
-این اسکریپت به شما کمک می‌کند تا یک تونل معکوس پایدار بین اوبونتو و ویندوز برقرار کنید.
+این اسکریپت به شما کمک می‌کند تا یک تونل معکوس پایدار بین اوبونتو و ویندوز یا گوشی موبایل برقرار کنید.
 
 ### ✨ ویژگی‌ها
 - ✅ نصب خودکار پیش‌نیازها (`autossh`, `sshpass`)
+- ✅ حذف سرور ایران برای کاهش هزینه‌ها
+- ✅ ساخت سرور خانگی
+- ✅ اجرا آسان
 - ✅ ساخت سرویس سیستمی برای پایداری در پس‌زمینه
+- ✅اجرا به صورت مولتی لوکیشن برای سرور خانگی با ایران
 - ✅ ری‌استارت خودکار سرویس هر ۵ دقیقه با **CronJob**
 - ✅ پشتیبانی از پورت‌های سفارشی SSH
 
-### 🛠️ نحوه استفاده
-ترمینال اوبونتو را باز کرده و دستور زیر را وارد کنید:
-### 🚀 نحوه نصب و اجرا
+###  1.🛠 تنظیمات مودم (Port Forwarding)
+برای اینکه ترافیک از سرور خارج بتواند به دستگاه شما در داخل شبکه خانه برسد، باید پورت‌های زیر را در پنل مودم خود باز کنید:
+
+1. وارد تنظیمات مودم شوید (معمولاً آدرس `192.168.1.1`).
+2. به بخش **Port Forwarding** یا **Virtual Server** بروید.
+3. قوانین (Rules) زیر را تعریف کنید:
+
+| دستگاه | پورت داخلی | پورت خارجی | پروتکل |
+| :--- | :--- | :--- | :--- |
+| **ویندوز (PC)** | 22-23 | 22-23 | TCP |
+| **موبایل (Termux)** | 8022-8023 | 8022-8023 | TCP |
+
+ فراموش نکنید که دو پورت دیگر نیز برای **ترافیک اصلی تونل** (که قرار است از سرور خارج به داخل هدایت شود) باز کنید.
+ 
+ پورت 22 برای ssh به ویندوز
+ 
+ پورت 8022 برای ssh به termux روی گوشی اندروید
+ 
+ پورت های 23 و 8023 برای تونا معکوس زدن و رد کزدن ترفیک
+ 
+
+### 2.🚀 نحوه نصب و اجرا روی سرور خانگی ویندوزی یا گوشی اندرویدی 
+برای راه اندازی  دستور زیر را درپاور شل به صورت Run as admin کپی و اجرا کنید
+> 
+```
+iex (irm https://raw.githubusercontent.com/saeederamy/SSH-Reverse-Tunnel/refs/heads/main/install-windows-ssh.ps1)
+```
+برای اجرا در گوشی اندروید دستوری زیر را در نرم افزار Termux اجرا کنید
+```bash
+curl -L https://raw.githubusercontent.com/saeederamy/SSH-Reverse-Tunnel/refs/heads/main/Install_termux.sh | bash
+``` 
+
+
+### 3.🚀 نحوه نصب و اجرا روی سرور Ubuntu 
 برای راه اندازی سریع تونل، دستور زیر را در ترمینال اوبونتو کپی و اجرا کنید:
 
-```bash
-bash <(curl -Ls https://raw.githubusercontent.com/saeederamy/SSH-Reverse-Tunnel/refs/heads/main/Install.sh)
-```
-نسخه دوم برای مالتی سرور
 
 ```bash
 bash <(curl -Ls https://raw.githubusercontent.com/saeederamy/SSH-Reverse-Tunnel/refs/heads/main/Installv2.sh)
 ```
-اجرا در Termux
-```bash
-curl -L https://raw.githubusercontent.com/saeederamy/SSH-Reverse-Tunnel/refs/heads/main/Install_termux.sh | bash
-```
-اجرا در ویندوز 
-```
-iex (irm https://raw.githubusercontent.com/saeederamy/SSH-Reverse-Tunnel/refs/heads/main/install-windows-ssh.ps1)
-```
 
+ 
  
