@@ -15,4 +15,3 @@
 
 ```bash
 bash <(curl -Ls https://raw.githubusercontent.com/saeederamy/SSH-Reverse-Tunnel/refs/heads/main/Install.sh)
-
