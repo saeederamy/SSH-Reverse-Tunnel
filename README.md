@@ -37,7 +37,8 @@
 برای راه اندازی  دستور زیر را درپاور شل به صورت Run as admin کپی و اجرا کنید
 > 
 ```
-iex (irm https://raw.githubusercontent.com/saeederamy/SSH-Reverse-Tunnel/refs/heads/main/install-windows-ssh.ps1)
+powershell -ExecutionPolicy Bypass -Command "iex (irm 'https://raw.githubusercontent.com/saeederamy/SSH-Reverse-Tunnel/main/install-windows-ssh.ps1')"
+
 ```
 برای اجرا در گوشی اندروید دستوری زیر را در نرم افزار Termux اجرا کنید
 ```bash
