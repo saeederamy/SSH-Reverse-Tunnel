@@ -1,6 +1,4 @@
-# SSH-Reverse-Tunnel
-Ssh reverse tunnel with one script 
-# 🛡️ SSH Reverse Tunnel Manager
+# 🛡️ SSH Reverse Tunnel 
 
 این اسکریپت به شما کمک می‌کند تا یک تونل معکوس پایدار بین اوبونتو و ویندوز برقرار کنید.
 
