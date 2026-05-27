@@ -52,7 +52,7 @@ Open the Termux app and run the following command:
 ### 3. 🚀 Installation on Ubuntu Server
 To quickly set up the tunnel on your external Ubuntu server, run the following command in your terminal:
 
-    bash <(curl -Ls [https://raw.githubusercontent.com/saeederamy/SSH-Reverse-Tunnel/refs/heads/main/Installv2.sh](https://raw.githubusercontent.com/saeederamy/SSH-Reverse-Tunnel/refs/heads/main/Installv2.sh))
+    bash <(curl -Ls https://raw.githubusercontent.com/saeederamy/SSH-Reverse-Tunnel/refs/heads/main/Installv2.sh)
 
 ---
 
