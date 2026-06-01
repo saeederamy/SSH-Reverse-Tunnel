@@ -46,10 +46,16 @@ Restart-Service sshd
 Set-Service -Name sshd -StartupType 'Automatic'
 
 # 7. Information Display
-$localIP = (Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.InterfaceAlias -notlike '*Loopback*'-and $_.InterfaceAlias -notlike '*vEthernet*' }).IPAddress[0]
+$localIP = (Get-NetIPAddress -AddressFamily IPv4 |
+    Where-Object {
+        $_.InterfaceAlias -notlike '*Loopback*' -and
+        $_.InterfaceAlias -notlike '*vEthernet*' -and
+        $_.PrefixOrigin -ne 'WellKnown'
+    } | Select-Object -First 1).IPAddress
+if ([string]::IsNullOrWhiteSpace($localIP)) { $localIP = "<your-local-ip>" }
 $currentUser = $env:USERNAME
 
-Write-Host "`n" + ("=" * 50) -ForegroundColor Green
+Write-Host ("`n" + ("=" * 50)) -ForegroundColor Green
 Write-Host "SETUP COMPLETE!" -ForegroundColor Green
 Write-Host "Connection Details:" -ForegroundColor White
 Write-Host "Local IP:          $localIP" -ForegroundColor Yellow

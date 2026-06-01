@@ -9,9 +9,10 @@ This script helps you establish a stable reverse tunnel between an external Ubun
 - ✅ **Cost-Effective:** Eliminates the need for an intermediate server (e.g., Iran server) to reduce monthly costs.
 - ✅ **Home Server Creation:** Easily turns your local machine or phone into a home server.
 - ✅ **Easy to Deploy:** Simple one-liner installation commands.
-- ✅ **Background Stability:** Creates a system service to keep the tunnel running in the background.
-- ✅ **Multi-Location:** Run as a multi-location setup for home servers.
-- ✅ **Auto-Recovery:** Automatically restarts the service every 5 minutes using a **CronJob**.
+- ✅ **Background Stability:** Creates a `systemd` service to keep the tunnel running in the background.
+- ✅ **Multi-Tunnel:** Manage several independent tunnels from one menu (add / list / restart / remove / test).
+- ✅ **Key or Password Auth:** Choose per-tunnel between secure SSH-key auth (recommended) or password.
+- ✅ **Auto-Recovery:** `autossh` + `systemd` (`Restart=always`) keep the tunnel alive and reconnect automatically.
 - ✅ **Custom Ports:** Full support for custom SSH ports.
 
 ---
@@ -40,12 +41,12 @@ To allow external traffic from your Ubuntu server to reach your local home devic
 **For Windows:**
 Open PowerShell as Administrator (`Run as administrator`) and run the following command:
 
-    Set-ExecutionPolicy Bypass -Scope Process -Force; iex (irm "[https://raw.githubusercontent.com/saeederamy/SSH-Reverse-Tunnel/main/install-windows-ssh.ps1](https://raw.githubusercontent.com/saeederamy/SSH-Reverse-Tunnel/main/install-windows-ssh.ps1)")
+    Set-ExecutionPolicy Bypass -Scope Process -Force; iex (irm "https://raw.githubusercontent.com/saeederamy/SSH-Reverse-Tunnel/main/install-windows-ssh.ps1")
 
 **For Android (Termux):**
 Open the Termux app and run the following command:
 
-    curl -L [https://raw.githubusercontent.com/saeederamy/SSH-Reverse-Tunnel/refs/heads/main/Install_termux.sh](https://raw.githubusercontent.com/saeederamy/SSH-Reverse-Tunnel/refs/heads/main/Install_termux.sh) | bash
+    curl -L https://raw.githubusercontent.com/saeederamy/SSH-Reverse-Tunnel/refs/heads/main/Install_termux.sh | bash
 
 ---
 
@@ -84,9 +85,10 @@ To quickly set up the tunnel on your external Ubuntu server, run the following c
 - ✅ حذف سرور واسط (سرور ایران) برای کاهش چشمگیر هزینه‌ها
 - ✅ ساخت سرور خانگی با کمترین دردسر
 - ✅ اجرای بسیار آسان
-- ✅ ساخت سرویس سیستمی برای پایداری همیشگی در پس‌زمینه
-- ✅ اجرا به صورت مولتی‌لوکیشن برای سرورهای خانگی
-- ✅ ری‌استارت خودکار سرویس هر ۵ دقیقه با کمک **CronJob**
+- ✅ ساخت سرویس `systemd` برای پایداری همیشگی در پس‌زمینه
+- ✅ مدیریت چند تونل مستقل از یک منو (افزودن / لیست / ری‌استارت / حذف / تست)
+- ✅ انتخاب روش احراز هویت برای هر تونل: کلید SSH (پیشنهادی) یا رمز عبور
+- ✅ بازیابی خودکار اتصال با `autossh` و `systemd` (`Restart=always`)
 - ✅ پشتیبانی کامل از پورت‌های سفارشی SSH
 
 ---
@@ -115,19 +117,19 @@ To quickly set up the tunnel on your external Ubuntu server, run the following c
 **برای ویندوز:**
 پاورشل (PowerShell) را با دسترسی ادمین (`Run as administrator`) باز کرده و دستور زیر را اجرا کنید:
 
-    Set-ExecutionPolicy Bypass -Scope Process -Force; iex (irm "[https://raw.githubusercontent.com/saeederamy/SSH-Reverse-Tunnel/main/install-windows-ssh.ps1](https://raw.githubusercontent.com/saeederamy/SSH-Reverse-Tunnel/main/install-windows-ssh.ps1)")
+    Set-ExecutionPolicy Bypass -Scope Process -Force; iex (irm "https://raw.githubusercontent.com/saeederamy/SSH-Reverse-Tunnel/main/install-windows-ssh.ps1")
 
 **برای اندروید (Termux):**
 نرم‌افزار ترماکس (Termux) را در گوشی باز کرده و دستور زیر را اجرا کنید:
 
-    curl -L [https://raw.githubusercontent.com/saeederamy/SSH-Reverse-Tunnel/refs/heads/main/Install_termux.sh](https://raw.githubusercontent.com/saeederamy/SSH-Reverse-Tunnel/refs/heads/main/Install_termux.sh) | bash
+    curl -L https://raw.githubusercontent.com/saeederamy/SSH-Reverse-Tunnel/refs/heads/main/Install_termux.sh | bash
 
 ---
 
 ### 3. 🚀 نحوه نصب و اجرا روی سرور Ubuntu
 برای راه‌اندازی سریع تونل روی سرور خارج، دستور زیر را در ترمینال اوبونتو کپی و اجرا کنید:
 
-    bash <(curl -Ls [https://raw.githubusercontent.com/saeederamy/SSH-Reverse-Tunnel/refs/heads/main/Installv2.sh](https://raw.githubusercontent.com/saeederamy/SSH-Reverse-Tunnel/refs/heads/main/Installv2.sh))
+    bash <(curl -Ls https://raw.githubusercontent.com/saeederamy/SSH-Reverse-Tunnel/refs/heads/main/Installv2.sh)
 
 ---
 
